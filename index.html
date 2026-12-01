@@ -268,28 +268,7 @@ const vibrateOnProductAdded=()=>{try{if(typeof window.AndroidAPI?.vibrate==='fun
 </script>
 <script>
 // ========== VERIFICAÇÃO DE ATUALIZAÇÃO ==========
-const VERSAO_ATUAL = '3.1.1';
-const URL_VERSAO = 'https://raw.githubusercontent.com/ai-apps-spec/App-de-lista-de-compras/main/versao.txt';
-const URL_DOWNLOAD = 'https://github.com/ai-apps-spec/App-de-lista-de-compras/releases/latest';
-
-async function verificarAtualizacao() {
-  try {
-    const resposta = await fetch(URL_VERSAO, { cache: 'no-cache' });
-    const versaoNova = (await resposta.text()).trim();
-    
-    if (versaoNova > VERSAO_ATUAL) {
-      if (confirm('✨ Há uma versão nova disponível! Deseja baixar agora?')) {
-        window.open(URL_DOWNLOAD, '_system');
-      }
-    }
-  } catch (erro) {
-    console.log('Não foi possível verificar atualizações agora');
-  }
-}
-
-verificarAtualizacao();
-
-const URL_RELEASE = 'https://github.com/ai-apps-spec/App-de-lista-de-compras/releases/tag/Lista-de-compras';
+const URL_RELEASE = 'https://github.com/Brynforge/App-de-lista-de-compras/releases/latest';
 
 function perguntarAtualizacao() {
   const overlay = document.getElementById('updateOverlay');
