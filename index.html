@@ -268,39 +268,28 @@ const vibrateOnProductAdded=()=>{try{if(typeof window.AndroidAPI?.vibrate==='fun
 </script>
 <script>
 // ========== VERIFICAÇÃO DE ATUALIZAÇÃO ==========
-const VERSAO_ATUAL = '3.8.0';
-const URL_VERSAO = 'https://raw.githubusercontent.com/Brynforge/App-de-lista-de-compras/main/versao.txt';
-const URL_DOWNLOAD = 'https://github.com/Brynforge/App-de-lista-de-compras/releases/latest';
-
-function compararVersoes(a, b) {
-  const normalizar = valor => String(valor).trim().replace(/^[vV]/, '').split(/[+-]/)[0].split('.').map(parte => { const numero = Number(parte); return Number.isFinite(numero) ? numero : 0; });
-  const versaoA = normalizar(a), versaoB = normalizar(b);
-  for (let i = 0; i < Math.max(versaoA.length, versaoB.length); i++) {
-    const diferenca = (versaoA[i] || 0) - (versaoB[i] || 0);
-    if (diferenca) return diferenca;
-  }
-  return 0;
-}
+const VERSAO_ATUAL = '3.1.1';
+const URL_VERSAO = 'https://raw.githubusercontent.com/ai-apps-spec/App-de-lista-de-compras/main/versao.txt';
+const URL_DOWNLOAD = 'https://github.com/ai-apps-spec/App-de-lista-de-compras/releases/latest';
 
 async function verificarAtualizacao() {
   try {
-    const resposta = await fetch(URL_VERSAO, { cache: 'no-store' });
-    if (!resposta.ok) return;
+    const resposta = await fetch(URL_VERSAO, { cache: 'no-cache' });
     const versaoNova = (await resposta.text()).trim();
-    if (!/^v?\d+(?:\.\d+)*(?:[-+][0-9A-Za-z.-]+)?$/.test(versaoNova) || compararVersoes(versaoNova, VERSAO_ATUAL) <= 0) return;
-    setTimeout(() => {
-      if (confirm('✨ Tem atualização nova disponível!\n\nToque em OK para ver as novidades.')) {
+    
+    if (versaoNova > VERSAO_ATUAL) {
+      if (confirm('✨ Há uma versão nova disponível! Deseja baixar agora?')) {
         window.open(URL_DOWNLOAD, '_system');
       }
-    }, 1500);
+    }
   } catch (erro) {
-    console.log('Sem internet — não deu pra verificar atualização');
+    console.log('Não foi possível verificar atualizações agora');
   }
 }
 
 verificarAtualizacao();
 
-const URL_RELEASE = URL_DOWNLOAD;
+const URL_RELEASE = 'https://github.com/ai-apps-spec/App-de-lista-de-compras/releases/tag/Lista-de-compras';
 
 function perguntarAtualizacao() {
   const overlay = document.getElementById('updateOverlay');
